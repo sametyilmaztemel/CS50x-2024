@@ -13,3 +13,32 @@
 int main(void)
 {
     // Get positive change owed (in dollars)
+    float change;
+    do
+    {
+        change = get_float("Change owed: ");
+    }
+    while (change < 0);
+
+    // Convert dollars to cents to avoid floating-point issues
+    int cents = round(change * 100);
+    int coins = 0;
+
+    // Greedy: use largest coins first
+    // Quarters (25¢)
+    coins += cents / 25;
+    cents %= 25;
+
+    // Dimes (10¢)
+    coins += cents / 10;
+    cents %= 10;
+
+    // Nickels (5¢)
+    coins += cents / 5;
+    cents %= 5;
+
+    // Pennies (1¢)
+    coins += cents;
+
+    printf("%d\n", coins);
+}
