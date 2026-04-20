@@ -22,3 +22,50 @@ int main(void)
     {
         height = get_int("Height: ");
     }
+    while (height < 1 || height > 8);
+
+    printf("--- Less Comfortable ---\n");
+    print_pyramid_less(height);
+
+    printf("--- More Comfortable ---\n");
+    print_pyramid_more(height);
+}
+
+void print_pyramid_less(int height)
+{
+    for (int i = 0; i < height; i++)
+    {
+        // Print leading spaces: (height - i - 1) spaces
+        for (int j = 0; j < height - i - 1; j++)
+        {
+            printf(" ");
+        }
+        // Print hashes: (i + 1) hashes
+        for (int j = 0; j < i + 1; j++)
+        {
+            printf("#");
+        }
+        printf("\n");
+    }
+}
+
+void print_pyramid_more(int height)
+{
+    for (int i = 0; i < height; i++)
+    {
+        // Left half: spaces then hashes
+        for (int j = 0; j < height - i - 1; j++)
+            printf(" ");
+        for (int j = 0; j < i + 1; j++)
+            printf("#");
+
+        // Gap of 2 spaces
+        printf("  ");
+
+        // Right half: hashes
+        for (int j = 0; j < i + 1; j++)
+            printf("#");
+
+        printf("\n");
+    }
+}
