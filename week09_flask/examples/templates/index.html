@@ -1,0 +1,25 @@
+<!-- index.html — CS50x 2023 Week 9 -->
+{% extends "layout.html" %}
+
+{% block title %}Birthday Tracker{% endblock %}
+
+{% block content %}
+<h1>Birthday Tracker</h1>
+
+{% if birthdays %}
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Birthday</th>
+    </tr>
+    {% for b in birthdays %}
+    <tr>
+        <td>{{ b.name }}</td>
+        <td>{{ b.month }} {{ b.day }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No birthdays yet. <a href="{{ url_for('add') }}">Add one!</a></p>
+{% endif %}
+{% endblock %}
